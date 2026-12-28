@@ -1,0 +1,40 @@
+// Tang Nano 9K (GW1NR-LV9QN88PC6/I5) pin constraints for pong.
+//
+// TMDS pairs and clock pin verified against Project Apicula's
+// examples/tangnano9k.cst and Sipeed's official hdmi/src/hdmi.cst.
+// Buttons/LED/clock bank voltages (LVCMOS18 on the 1.8 V bank) verified
+// against apicula's tangnano9k.cst.
+
+// 27 MHz board clock
+IO_LOC  "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// S1 = paddle up, S2 = paddle down (both active low, on the 1.8 V bank)
+IO_LOC  "btn_up_n" 3;
+IO_PORT "btn_up_n" IO_TYPE=LVCMOS18 PULL_MODE=UP;
+IO_LOC  "btn_dn_n" 4;
+IO_PORT "btn_dn_n" IO_TYPE=LVCMOS18 PULL_MODE=UP;
+
+// Heartbeat LED (on the 1.8 V bank)
+IO_LOC  "led" 10;
+IO_PORT "led" IO_TYPE=LVCMOS18 PULL_MODE=NONE;
+
+// HDMI TMDS data pairs (LVDS25E differential outputs)
+IO_LOC  "tmds_d_p[0]" 71;
+IO_PORT "tmds_d_p[0]" IO_TYPE=LVDS25E PULL_MODE=NONE DRIVE=8;
+IO_LOC  "tmds_d_n[0]" 70;
+IO_PORT "tmds_d_n[0]" IO_TYPE=LVDS25E PULL_MODE=NONE DRIVE=8;
+IO_LOC  "tmds_d_p[1]" 73;
+IO_PORT "tmds_d_p[1]" IO_TYPE=LVDS25E PULL_MODE=NONE DRIVE=8;
+IO_LOC  "tmds_d_n[1]" 72;
+IO_PORT "tmds_d_n[1]" IO_TYPE=LVDS25E PULL_MODE=NONE DRIVE=8;
+IO_LOC  "tmds_d_p[2]" 75;
+IO_PORT "tmds_d_p[2]" IO_TYPE=LVDS25E PULL_MODE=NONE DRIVE=8;
+IO_LOC  "tmds_d_n[2]" 74;
+IO_PORT "tmds_d_n[2]" IO_TYPE=LVDS25E PULL_MODE=NONE DRIVE=8;
+
+// HDMI TMDS clock pair
+IO_LOC  "tmds_clk_p" 69;
+IO_PORT "tmds_clk_p" IO_TYPE=LVDS25E PULL_MODE=NONE DRIVE=8;
+IO_LOC  "tmds_clk_n" 68;
+IO_PORT "tmds_clk_n" IO_TYPE=LVDS25E PULL_MODE=NONE DRIVE=8;
